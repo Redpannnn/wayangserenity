@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-   "pages:build": "npx @opennextjs/cloudflare build --skipWranglerConfigCheck && cp -r .open-next/cloudflare .open-next/middleware .open-next/server-functions .open-next/.build .open-next/assets/ && cp .open-next/worker.js .open-next/assets/_worker.js && printf 'name = \"wayangserenity\"\ncompatibility_date = \"2025-03-01\"\ncompatibility_flags = [\"nodejs_compat\"]\npages_build_output_dir = \".open-next/assets\"\n' > wrangler.toml",
+  "pages:build": "npx @opennextjs/cloudflare build --skipWranglerConfigCheck && cp -r .open-next/cloudflare .open-next/middleware .open-next/server-functions .open-next/.build .open-next/assets/ && cp .open-next/worker.js .open-next/assets/_worker.js && printf '{\"version\":1,\"include\":[\"/*\"],\"exclude\":[\"/_next/static/*\",\"/favicon.ico\",\"/images/*\",\"/assets/*\"]}' > .open-next/assets/_routes.json && printf 'name = \"wayangserenity\"\ncompatibility_date = \"2025-03-01\"\ncompatibility_flags = [\"nodejs_compat\"]\npages_build_output_dir = \".open-next/assets\"\n' > wrangler.toml",
     "lint": "eslint .",
     "db:push": "prisma db push --accept-data-loss",
     "db:generate": "prisma generate",
